@@ -1,72 +1,113 @@
 # COO-tuned ANN for Sikkim mandarin yield prediction
 
-Reproducible analysis for the manuscript _"A canine olfactory optimization–tuned
-artificial neural network for predicting fruit yield of Sikkim mandarin
-(Citrus reticulata Blanco) from fruit-set and fruit-quality traits."_
+Code and data for the paper *"A canine olfactory optimization-tuned artificial
+neural network for predicting fruit yield of Sikkim mandarin (Citrus reticulata
+Blanco) from fruit-set and fruit-quality traits"* (Dutta, Garai and Misra,
+*Applied Fruit Science*, revised version). Every table and figure that comes
+from the data is produced by the two scripts here.
 
-## What this does
+## What it does
 
-For 30 treatments of Sikkim mandarin, the code relates fruit **yield (kg)** to
-eight predictors — post-bloom fruit set (PBFS), total soluble solids (TSS), pH,
-titratable acidity, fruit weight (FW), fruit diameter (FD), number of seeds (NS)
-and pre-harvest fruit set (PHFS) — and:
+For 30 treatments of Sikkim mandarin (each value the mean of three trees), fruit
+yield per tree (kg) is related to eight predictors: post-bloom fruit set (PBFS),
+total soluble solids (TSS), pH, titratable acidity (TA), fruit weight (FW), fruit
+diameter (FD), number of seeds per fruit (NS) and pre-harvest fruit set (PHFS).
 
-1. computes descriptive statistics and a Pearson correlation matrix (with
-   significance stars);
-2. tunes an **artificial neural network (ANN)** with the **Canine Olfactory
-   Optimization (COO)** metaheuristic (Garai et al. 2026), optimising the hidden
-   architecture, L2 penalty and activation function;
-3. benchmarks the COO-ANN against **multiple linear regression (MLR)** on an
-   independent **train / validation / test** split and by **leave-one-out
-   cross-validation (LOOCV)**;
-4. ranks predictor importance by **permutation importance** on the best (COO) ANN.
+1. `analysis.py`: descriptive statistics (Table 1), the correlation heat map
+   (Fig. 3), an artificial neural network (ANN) tuned with the Canine Olfactory
+   Optimization (COO) algorithm and compared with multiple linear regression
+   (MLR) on a yield-stratified train / validation / test split (20 / 5 / 5) and
+   by leave-one-out cross-validation (LOOCV) (Table 2, Fig. 4), permutation
+   importance (Fig. 5) and the TA-versus-NS check (partial correlations, VIF).
+2. `benchmark_optimisers.py`: COO against random search, grid search, Bayesian
+   optimisation (TPE) and a genetic algorithm (NSGA-II), with the same search
+   space, objective and evaluation budget, over five seeds (Table 3).
 
-COO's objective is the 5-fold cross-validated Q² **within the training set only**
-— the validation and test sets are never seen during optimisation.
+The tuning objective is the five-fold cross-validated R² **within the training
+subset only**; the validation and test subsets are never seen during tuning.
 
-## Key results
+## Main results
 
-COO selected a compact network: **1 hidden layer, 7 neurons, ReLU, L2 ≈ 26**.
+COO (seed 42) selected one hidden layer of 7 ReLU neurons with L2 = 26.38
+(71 weights and biases).
 
-| Model     | Subset     |  R² / Q²  | RMSE (kg) |
-| --------- | ---------- | :-------: | :-------: |
-| ANN (COO) | Training   |   0.573   |   2.48    |
-| ANN (COO) | Validation |   0.659   |   2.27    |
-| ANN (COO) | Test       |   0.539   |   2.52    |
-| ANN (COO) | LOOCV      | **0.510** |   2.72    |
-| MLR       | Test       |   0.438   |   2.78    |
-| MLR       | LOOCV      |   0.388   |   3.04    |
+| Model | Training R² | Validation R² | Test R² | LOOCV Q² | LOOCV RMSE (kg) |
+|-------|:-----------:|:-------------:|:-------:|:--------:|:---------------:|
+| ANN (COO) | 0.573 | 0.659 | 0.539 | **0.510** | 2.72 |
+| MLR       | 0.653 | 0.596 | 0.438 | 0.388 | 3.04 |
 
-The COO-tuned ANN **beat MLR on every held-out estimate**; the LOOCV Q² rose from
-0.388 (MLR) to 0.510 (COO-ANN). Fruit **diameter** and **weight** were the
-dominant predictors (~49% of total permutation importance).
+Optimiser benchmark (Table 3): with seed 42, COO's network generalised best
+(LOOCV Q² 0.51; grid search 0.44; TPE 0.43). Over five seeds, however, no
+optimiser reliably found a network that beat MLR: only 5 of 21 tuned networks
+did, and COO's median Q² was 0.18 (range −0.27 to 0.51). The training-set
+objective was a poor guide to out-of-sample accuracy (Spearman −0.43), while a
+strong L2 penalty was a good one (0.56). With 20 training observations, the
+selection of ANN hyperparameters is unstable; read the ANN's advantage over MLR
+as configuration-dependent.
+
+Fruit diameter and fruit weight were the strongest correlates of yield
+(r = 0.73 and 0.70) and the top permutation-importance predictors (about 49%
+of the total).
 
 ## Repository layout
 
 ```
-data/       data.csv        # input (30 x 9)
-analysis.py                                      # main analysis (# %% cells)
-figures/    Fig1..Fig3 (.png 600 dpi, .tiff)     # publication figures
-outputs/    table1..table3 (.csv), table_permutation_importance.csv, coo_selected_model.csv
-requirements.txt
+data/data.csv                    input: 30 treatments x 9 variables (see data/README.md)
+common.py                        shared set-up: data, split, search space, objective
+analysis.py                      Tables 1-2, Figs 3-5, supplementary checks (# %% cells)
+benchmark_optimisers.py          Table 3 (about 13 min on two cores)
+figures/                         Fig3_..., Fig4_..., Fig5_... (PNG and LZW-compressed TIFF, 600 dpi)
+outputs/
+  table1_descriptive_statistics.csv
+  table2_model_performance.csv
+  table3_optimiser_benchmark.csv
+  benchmark_all_runs.csv          every optimiser x seed run behind Table 3
+  benchmark_diagnostics.csv       numbers quoted in the text about Table 3
+  fig3_correlation_matrix.csv     r with significance stars
+  fig5_permutation_importance.csv
+  supplementary_mlr_partial_vif.csv  partial correlations, standardised MLR coefficients, VIF
+  coo_selected_model.csv          selected hyperparameters, seed, iterations
+  software_versions.csv           versions used for the run
 ```
+
+Figs 1 and 2 of the paper (study-area map and flow diagram) are not drawn by
+code and are not included.
 
 ## Run it
 
 ```bash
-pip install -r requirements.txt        # installs coo-algorithm from PyPI
-python analysis.py                     # regenerates tables + figures (COO ~40 s)
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python analysis.py                         # about 40 s
+python benchmark_optimisers.py             # about 13 min
+python benchmark_optimisers.py --summarise-only   # rebuild Table 3 from the saved runs
 ```
 
-`analysis.py` is organised as `# %%` cells for Jupyter / VS Code. A fixed seed
-(42) makes COO and the models reproducible. The COO optimiser is imported from
-the PyPI package `coo-algorithm`;
+`analysis.py` can also be run cell by cell (`# %%` cells) in VS Code or Jupyter.
 
-## Notes / caveats
+## Reproducibility
 
-- n = 30 treatment-level means from a single dataset. The validation and test
-  subsets contain only 5 observations each, so those subset R² values are
-  high-variance; the **LOOCV Q²** (uses all data) is the most reliable summary
-  and also favours the COO-ANN.
-- Treat the models as decision-support / screening tools, not deployment-grade
-  predictors, until validated on larger multi-season data.
+- Seed 42 fixes the split folds, the MLP weight initialisation and the COO search.
+- `requirements.txt` pins **scikit-learn 1.8.0** and **coo-algorithm 1.1.1**.
+  Other scikit-learn versions can change the L-BFGS fits slightly and, through
+  them, the network COO selects (for example 8 instead of 7 neurons). With the
+  pinned versions every number in the paper is reproduced exactly (verified with
+  Python 3.13, NumPy 2.5, pandas 3.0, SciPy 1.18, Matplotlib 3.11).
+- `coo-algorithm` has newer releases on PyPI. This repository stays on 1.1.1,
+  the version behind every published result; a newer release may search
+  differently.
+
+## Data and archive
+
+- Dataset (CC BY 4.0): https://doi.org/10.5281/zenodo.25038699
+- This code, version used in the paper (MIT): archived on Zenodo from GitHub release v1.1.0 (DOI added after the release)
+
+## Citation
+
+See `CITATION.cff`. Please cite the paper and, for the optimiser, Garai S, Kanaka
+KK, Manik S, Naskar S, Bhadana VP (2026) Canine Olfactory Optimization (COO).
+SSRN Preprint, https://doi.org/10.2139/ssrn.6278350.
+
+## Licence
+
+Code: MIT (see `LICENSE`). Data: CC BY 4.0 (see `data/README.md`).

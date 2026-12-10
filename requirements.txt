@@ -1,14 +1,12 @@
-# Core scientific computing
-numpy>=1.24.0
-pandas>=2.0.0
-scipy>=1.10.0
-
-# Machine learning
-scikit-learn>=1.3.0
-
-# Visualization
-matplotlib>=3.7.0
-
-# Jupyter support (optional)
-ipykernel>=6.0.0
-jupyter>=1.0.0
+# Python >= 3.11 (results verified with Python 3.13).
+# scikit-learn and coo-algorithm are pinned: other versions can change the L-BFGS
+# fits slightly and, through them, the network that COO selects.
+scikit-learn==1.8.0
+coo-algorithm==1.1.1     # PyPI implementation of COO used in the paper (newer releases differ)
+optuna==5.1.0            # comparison optimisers in benchmark_optimisers.py
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+matplotlib>=3.8
+joblib>=1.4
+threadpoolctl>=3.5

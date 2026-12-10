@@ -1,0 +1,16 @@
+{
+  "upload_type": "software",
+  "title": "Sikkim_mandarin: COO-tuned artificial neural network for predicting Sikkim mandarin fruit yield (analysis code)",
+  "description": "Analysis code for the paper 'A canine olfactory optimization-tuned artificial neural network for predicting fruit yield of Sikkim mandarin (Citrus reticulata Blanco) from fruit-set and fruit-quality traits'. It reproduces every table and figure: descriptive statistics, the correlation heat map, the COO-tuned ANN versus multiple linear regression (training, validation, test and leave-one-out cross-validation), permutation importance, and the benchmark of COO against grid, random, Bayesian (TPE) and genetic-algorithm search.",
+  "creators": [
+    {"name": "Garai, Sandip", "affiliation": "ICAR-Indian Institute of Agricultural Biotechnology, Ranchi, India"},
+    {"name": "Dutta, Sudip Kumar", "affiliation": "ICAR Research Complex for NEH Region, Sikkim Centre, Gangtok, India"},
+    {"name": "Misra, Tanuj", "affiliation": "Rani Lakshmi Bai Central Agricultural University, Jhansi, India"}
+  ],
+  "license": "MIT",
+  "keywords": ["artificial neural network", "canine olfactory optimization", "hyperparameter optimization", "Citrus reticulata", "Sikkim mandarin", "fruit set", "yield prediction"],
+  "access_right": "open",
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.25038699", "relation": "requires", "resource_type": "dataset", "scheme": "doi"}
+  ]
+}

@@ -1,7 +1,11 @@
-,0
-hidden_layers,"(8,)"
-alpha,26.2927
+,value
+hidden_layers,"(7,)"
+l2_alpha,26.3838
 activation,relu
-train_cv_Q2,0.089
-exact_evals,516
+solver,lbfgs
+max_iter,4000
+random_state,42
+n_weights_and_biases,71
+train_cv_R2_objective,0.0887
+objective_evaluations,516
 iterations,20

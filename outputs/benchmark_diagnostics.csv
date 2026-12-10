@@ -1,0 +1,9 @@
+,value
+tuned_networks,21.0
+tuned_beating_MLR_LOOCV,5.0
+MLR_LOOCV_Q2,0.388
+spearman_objective_vs_LOOCV,-0.43
+spearman_log10_L2_vs_LOOCV,0.56
+n_L2_ge_1,12.0
+mean_LOOCV_L2_ge_1,0.22
+mean_LOOCV_L2_lt_1,-0.03

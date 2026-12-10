@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code or the data, please cite the article below."
+title: "Sikkim_mandarin: COO-tuned artificial neural network for predicting Sikkim mandarin fruit yield"
+version: 1.1.0
+license: MIT
+repository-code: "https://github.com/SandipGarai/Sikkim_mandarin"
+authors:
+  - family-names: Garai
+    given-names: Sandip
+    affiliation: "ICAR-Indian Institute of Agricultural Biotechnology, Ranchi, India"
+  - family-names: Dutta
+    given-names: Sudip Kumar
+    affiliation: "ICAR Research Complex for NEH Region, Sikkim Centre, Gangtok, India"
+  - family-names: Misra
+    given-names: Tanuj
+    affiliation: "Rani Lakshmi Bai Central Agricultural University, Jhansi, India"
+preferred-citation:
+  type: article
+  title: "A canine olfactory optimization-tuned artificial neural network for predicting fruit yield of Sikkim mandarin (Citrus reticulata Blanco) from fruit-set and fruit-quality traits"
+  authors:
+    - family-names: Dutta
+      given-names: Sudip Kumar
+    - family-names: Garai
+      given-names: Sandip
+    - family-names: Misra
+      given-names: Tanuj
+  journal: "Applied Fruit Science"
