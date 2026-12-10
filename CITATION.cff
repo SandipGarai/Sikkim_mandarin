@@ -8,20 +8,26 @@ authors:
   - family-names: Garai
     given-names: Sandip
     affiliation: "ICAR-Indian Institute of Agricultural Biotechnology, Ranchi, India"
+    orcid: "https://orcid.org/0000-0002-8721-3361"
   - family-names: Dutta
     given-names: Sudip Kumar
     affiliation: "ICAR Research Complex for NEH Region, Sikkim Centre, Gangtok, India"
+    orcid: "https://orcid.org/0000-0002-9534-4150"
   - family-names: Misra
     given-names: Tanuj
     affiliation: "Rani Lakshmi Bai Central Agricultural University, Jhansi, India"
+    orcid: "https://orcid.org/0000-0001-8096-0412"
 preferred-citation:
   type: article
   title: "A canine olfactory optimization-tuned artificial neural network for predicting fruit yield of Sikkim mandarin (Citrus reticulata Blanco) from fruit-set and fruit-quality traits"
   authors:
     - family-names: Dutta
       given-names: Sudip Kumar
+      orcid: "https://orcid.org/0000-0002-9534-4150"
     - family-names: Garai
       given-names: Sandip
+      orcid: "https://orcid.org/0000-0002-8721-3361"
     - family-names: Misra
       given-names: Tanuj
+      orcid: "https://orcid.org/0000-0001-8096-0412"
   journal: "Applied Fruit Science"

@@ -106,6 +106,12 @@ python benchmark_optimisers.py --summarise-only   # rebuild Table 3 from the sav
 - This code, version used in the paper (v1.1.0, MIT): https://doi.org/10.5281/zenodo.25039523
   (all versions, always resolving to the latest: https://doi.org/10.5281/zenodo.25039522)
 
+## Authors
+
+- Sudip Kumar Dutta, ICAR Research Complex for NEH Region, Sikkim Centre, Gangtok, India. ORCID: https://orcid.org/0000-0002-9534-4150
+- Sandip Garai, ICAR-Indian Institute of Agricultural Biotechnology, Ranchi, India. ORCID: https://orcid.org/0000-0002-8721-3361
+- Tanuj Misra, Rani Lakshmi Bai Central Agricultural University, Jhansi, India. ORCID: https://orcid.org/0000-0001-8096-0412
+
 ## Citation
 
 See `CITATION.cff`. Please cite the paper and, for the optimiser, Garai S, Kanaka
