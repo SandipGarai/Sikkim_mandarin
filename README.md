@@ -1,5 +1,8 @@
 # COO-tuned ANN for Sikkim mandarin yield prediction
 
+[![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25039523.svg)](https://doi.org/10.5281/zenodo.25039523)
+[![Data DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25038699.svg)](https://doi.org/10.5281/zenodo.25038699)
+
 Code and data for the paper *"A canine olfactory optimization-tuned artificial
 neural network for predicting fruit yield of Sikkim mandarin (Citrus reticulata
 Blanco) from fruit-set and fruit-quality traits"* (Dutta, Garai and Misra,
@@ -100,7 +103,8 @@ python benchmark_optimisers.py --summarise-only   # rebuild Table 3 from the sav
 ## Data and archive
 
 - Dataset (CC BY 4.0): https://doi.org/10.5281/zenodo.25038699
-- This code, version used in the paper (MIT): archived on Zenodo from GitHub release v1.1.0 (DOI added after the release)
+- This code, version used in the paper (v1.1.0, MIT): https://doi.org/10.5281/zenodo.25039523
+  (all versions, always resolving to the latest: https://doi.org/10.5281/zenodo.25039522)
 
 ## Citation
 
